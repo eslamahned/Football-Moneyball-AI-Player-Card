@@ -1,4 +1,4 @@
-# ⚽ Football Moneyball – AI Player Card Generator
+# ⚽ FIFA 23 Player Overall Rating and Position Prediction Using Machine Learning
 
 An AI-powered football player analysis application that predicts a player's **Overall Rating** and **Playing Position** using Machine Learning models, then generates a FIFA-style player card.
 
