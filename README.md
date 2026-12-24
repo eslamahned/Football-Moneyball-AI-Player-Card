@@ -1,59 +1,133 @@
-# Football Moneyball
+# ⚽ Football Moneyball – AI Player Card Generator
 
-Predicts a FIFA 23 player's overall rating and market value from his attributes, and shows the result as a FIFA-style player card.
+An AI-powered football player analysis application that predicts a player's **Overall Rating** and **Playing Position** using Machine Learning models, then generates a FIFA-style player card.
 
-## What it does
+## 🚀 Project Overview
 
-You enter a player's attributes: age, potential, wage, contract year, height, preferred foot, position, pace, shooting, passing, dribbling, defending, physical, stamina and finishing.
+Football Moneyball uses FIFA player attributes to build machine learning models for three main tasks:
 
-The app then predicts:
+- **Regression:** Predicting the player's Overall Rating.
+- **Classification:** Predicting the player's Playing Position.
+- **Clustering:** Grouping players based on their performance attributes using K-Means.
 
-- **Overall rating** with XGBoost
-- **Market value** (as rated in the game) with Random Forest
+The project also includes an interactive Streamlit application where users can enter player information and generate a personalized FIFA-style player card.
 
-The result is displayed as a player card. The card color changes with the rating: bronze, silver, gold and elite.
+## 🎯 Main Features
 
-## Data
+- Predict player Overall Rating using an ANN Regressor.
+- Predict player Position using an ANN Classifier.
+- Generate an interactive FIFA-inspired player card.
+- Customize player information and performance attributes.
+- Apply the same preprocessing steps used during model training.
+- Display player attributes in an easy-to-understand visual format.
 
-[FIFA 23 complete player dataset](https://www.kaggle.com/datasets/stefanoleone992/fifa-23-complete-player-dataset) from Kaggle (`male_players.csv`). Goalkeepers are excluded.
+## 🧠 Machine Learning Models
 
-## Pipeline
+### Regression
+- Linear Regression
+- Decision Tree Regressor
+- Artificial Neural Network (ANN) Regressor
 
-- Selected the main attributes and removed duplicates and goalkeepers
-- Filled missing numeric values with the median and missing club names with the most common one
-- Kept the first listed position for players with more than one
-- One-hot encoded preferred foot and position
-- Scaled the features with `StandardScaler` for the value model
-- 80/20 train/test split and 5-fold cross-validation
-- Compared Linear Regression and Random Forest for market value, and used XGBoost for overall rating
+**Best Model:** ANN Regressor  
+**R² Score:** 96.51%
 
-## Results
+### Classification
+- Logistic Regression
+- Support Vector Machine (SVM)
+- Naive Bayes
+- Decision Tree Classifier
+- Artificial Neural Network (ANN) Classifier
 
-| Target | Model | Test R² | 5-fold CV R² |
-|---|---|---|---|
-| Overall rating | XGBoost | [X] | [X] |
-| Market value | Random Forest | [Y] | [Y] |
+**Best Model:** ANN Classifier  
+**Accuracy:** 72.93%  
+**F1 Score:** 71.09%
 
-## Limitations
+### Clustering
+- K-Means Clustering
+- Elbow Method for selecting the number of clusters
+- Comparison between generated clusters and original player positions
 
-- The value model learns the values used in the game, not real transfer market prices.
-- The value model takes the overall rating and wage as inputs, so a large part of its accuracy comes from them.
-- The game calculates the overall rating from the attributes, so a high R² for it is expected.
+**Selected K:** 4
 
-## Files
+## 🛠️ Technologies Used
 
-- `Football_MoneyBall_.ipynb`: data cleaning, training and evaluation
-- `app.py`: Streamlit app that shows the player card
-- `rating_model.json`: trained XGBoost model
-- `meta.json`: column names used by the models
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- Category Encoders
+- Joblib
+- Streamlit
 
-`value_model.pkl` is not included because of its size. Train the model in the notebook and save it as a dictionary with the keys `model` and `scaler`.
+## 📂 Project Structure
 
-## Run
-
-Models were trained with scikit-learn 1.6.1 and XGBoost 3.4.1. Use the same versions when loading them.
-
+```text
+Football-Moneyball/
+│
+├── app.py
+├── football_moneyball.pkl
+├── README.md
+├── requirements.txt
+└── .gitignore
 ```
+
+The trained model artifact contains the prediction models and preprocessing objects required by the application.
+
+## ⚙️ Installation & Usage
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/eslamahned/Football-Moneyball-AI-Player-Card.git
+```
+
+### 2. Navigate to the Project Folder
+
+```bash
+cd Football-Moneyball-AI-Player-Card
+```
+
+### 3. Install Dependencies
+
+```bash
 pip install -r requirements.txt
+```
+
+### 4. Run the Application
+
+```bash
 streamlit run app.py
 ```
+
+The application will open in your browser.
+
+## 🎮 How It Works
+
+1. Enter the player's name and club.
+2. Select the player's preferred foot.
+3. Enter physical and technical attributes.
+4. Click **Generate Player Card**.
+5. The trained ANN models predict the player's Overall Rating and Position.
+6. View the generated FIFA-style player card.
+
+## 📊 Model Performance
+
+| Task | Best Model | Performance |
+|---|---|---:|
+| Regression | ANN Regressor | R² = 96.51% |
+| Classification | ANN Classifier | Accuracy = 72.93% |
+| Clustering | K-Means | K = 4 |
+
+## 👨‍💻 Author
+
+**Eslam Ahmed**
+
+AI & Machine Learning Engineer
+
+GitHub: [@eslamahned](https://github.com/eslamahned)
+
+---
+
+*Football Moneyball – Turning Football Data into Intelligent Player Insights.* ⚽
